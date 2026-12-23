@@ -41,10 +41,19 @@ body.printing-spklo * {
 }
 
 /* ==========================================================================
-   PENGATURAN CETAK (PRINT A4 PORTRAIT)
+   PENGATURAN CETAK: JADWAL SHIFT (LANDSCAPE) & SPKLO (PORTRAIT)
    ========================================================================== */
 @media print {
   @page {
+    margin: 8mm;
+  }
+
+  @page shift-landscape {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  @page spklo-portrait {
     size: A4 portrait;
     margin: 8mm;
   }
@@ -59,7 +68,11 @@ body.printing-spklo * {
     print-color-adjust: exact !important;
   }
 
-  /* 1. Mode cetak Jadwal Shift (saat TIDAK mencetak SPKLO) */
+  /* 1. Mode cetak Jadwal Shift -> A4 Landscape */
+  body:not(.printing-spklo) {
+    page: shift-landscape;
+  }
+
   body:not(.printing-spklo) #loginScreen,
   body:not(.printing-spklo) aside,
   body:not(.printing-spklo) #page-rekap,
@@ -81,8 +94,9 @@ body.printing-spklo * {
     overflow: visible !important;
   }
 
-  /* Matriks shift di kertas Portrait */
+  /* Matriks shift di kertas Landscape */
   .print-only-matrix {
+    page: shift-landscape;
     width: 100% !important;
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
@@ -99,20 +113,21 @@ body.printing-spklo * {
   .print-only-matrix table {
     width: 100% !important;
     table-layout: fixed !important;
-    font-size: 6.5px !important;
+    font-size: 7.5px !important;
   }
 
   .print-only-matrix th,
   .print-only-matrix td {
-    padding: 2px 0.5px !important;
+    padding: 2px 1px !important;
   }
 
   .print-only-matrix th:first-child,
   .print-only-matrix td:first-child {
-    width: 44px !important;
+    width: 56px !important;
   }
 
   .print-only-lembur {
+    page: shift-landscape;
     width: 100% !important;
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
@@ -132,7 +147,11 @@ body.printing-spklo * {
     color: #ffffff !important;
   }
 
-  /* 2. Mode cetak khusus SPKLO (Portrait) */
+  /* 2. Mode cetak khusus SPKLO -> A4 Portrait */
+  body.printing-spklo {
+    page: spklo-portrait;
+  }
+
   body.printing-spklo #loginScreen,
   body.printing-spklo aside,
   body.printing-spklo #page-rekap,
@@ -147,6 +166,7 @@ body.printing-spklo * {
   body.printing-spklo main,
   body.printing-spklo #page-spklo,
   body.printing-spklo #spkloPrintSheet {
+    page: spklo-portrait;
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
@@ -163,14 +183,3 @@ body.printing-spklo * {
     line-height: 1.25 !important;
   }
 }
-
-
-/* Penyesuaian tambahan untuk tabel & tampilan */
-table th {
-  white-space: nowrap;
-}
-
-#formModal.flex {
-  display: flex;
-}
-
