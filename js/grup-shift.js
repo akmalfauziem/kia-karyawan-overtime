@@ -208,9 +208,9 @@ function getAutoShiftForDate(letter, isoDateStr) {
 }
 
 /**
-- Mengembalikan:
-- - lemburSet: Set tanggal (YYYY-MM-DD) yang masuk lembur otomatis
-- - windows: array { startIso, endIso, seninShift, selasaShift } yang beririsan dengan periode aktif
+ * Mengembalikan:
+ * - lemburSet: Set tanggal (YYYY-MM-DD) yang masuk lembur otomatis
+ * - windows: array { startIso, endIso, seninShift, selasaShift } yang beririsan dengan periode aktif
  */
 function evaluateLemburMingguan(letter, dateList, overrideShiftMap) {
   const lemburSet = new Set();
@@ -561,6 +561,7 @@ function renderRekapLemburOtomatis(rekapItems) {
 }
 
 window.handlePrintJadwalShift = function () {
+  document.body.classList.remove("printing-spklo");
   window.print();
 };
 
