@@ -1,3 +1,170 @@
+/* ==========================================================================
+   KIA-KARYAWAN — Custom & Print Styles
+   Owner: Akmal Fauzie Mustaqim (Support Admin Produksi KIA-WT)
+   ========================================================================== */
+
+/* Tampilan layar SPKLO: jaga nama tetap 1 baris agar tabel rapi */
+#spkloPrintSheet table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+#spkloPrintSheet th,
+#spkloPrintSheet td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#spkloPrintSheet td.spklo-ket-cell {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+}
+
+/* Cegah seleksi teks umum, tapi tetap izinkan input/form & area cetak */
+body:not(.allow-select) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body:not(.allow-select) input,
+body:not(.allow-select) textarea,
+body:not(.allow-select) select,
+body:not(.allow-select) [contenteditable="true"],
+body.printing-spklo,
+body.printing-spklo * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ==========================================================================
+   PENGATURAN CETAK (PRINT A4 PORTRAIT)
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 1. Mode cetak Jadwal Shift (saat TIDAK mencetak SPKLO) */
+  body:not(.printing-spklo) #loginScreen,
+  body:not(.printing-spklo) aside,
+  body:not(.printing-spklo) #page-rekap,
+  body:not(.printing-spklo) #page-input,
+  body:not(.printing-spklo) #page-grup,
+  body:not(.printing-spklo) #page-spklo,
+  body:not(.printing-spklo) #page-shift > :not(.print-only-matrix):not(.print-only-lembur),
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body:not(.printing-spklo) #appScreen,
+  body:not(.printing-spklo) main,
+  body:not(.printing-spklo) #page-shift {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Matriks shift di kertas Portrait */
+  .print-only-matrix {
+    width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+    margin: 0 0 10px 0 !important;
+    break-inside: avoid;
+  }
+
+  .print-matrix-scroll {
+    overflow: visible !important;
+  }
+
+  .print-only-matrix table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 6.5px !important;
+  }
+
+  .print-only-matrix th,
+  .print-only-matrix td {
+    padding: 2px 0.5px !important;
+  }
+
+  .print-only-matrix th:first-child,
+  .print-only-matrix td:first-child {
+    width: 44px !important;
+  }
+
+  .print-only-lembur {
+    width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+    margin: 0 !important;
+    break-inside: avoid;
+  }
+
+  #rekapLemburOtomatisList {
+    font-size: 10.5px !important;
+    padding: 8px 10px !important;
+  }
+
+  .bg-emerald-500 {
+    background-color: #10b981 !important;
+    color: #ffffff !important;
+  }
+
+  /* 2. Mode cetak khusus SPKLO (Portrait) */
+  body.printing-spklo #loginScreen,
+  body.printing-spklo aside,
+  body.printing-spklo #page-rekap,
+  body.printing-spklo #page-input,
+  body.printing-spklo #page-grup,
+  body.printing-spklo #page-shift,
+  body.printing-spklo #page-spklo > :not(#spkloPrintSheet) {
+    display: none !important;
+  }
+
+  body.printing-spklo #appScreen,
+  body.printing-spklo main,
+  body.printing-spklo #page-spklo,
+  body.printing-spklo #spkloPrintSheet {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  body.printing-spklo #spkloPrintSheet th,
+  body.printing-spklo #spkloPrintSheet td {
+    padding: 2px 4px !important;
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+
 /* Penyesuaian tambahan untuk tabel & tampilan */
 table th {
   white-space: nowrap;
